@@ -1,0 +1,26 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: mypod          # Name of POD
+  labels:
+    app: myapp         # label on POD
+spec:                  # Specification for container.
+  containers:
+  - name: con1
+    image: nginx:latest
+    ports:
+    - containerPort: 80
+---                   # yaml seprator
+apiVersion: v1
+kind: Service
+metadata:
+  name: mypod-svc
+spec:
+  type: NodePort
+  selector:           #POD seletor. Route traffic to matching label POD
+    app: myapp
+  ports:
+  - name: con1
+    port: 80         # Port number on service itself
+    protocol: TCP    # Protocol ( majour protocol )
+    targetPort: 80  # Port on the conainer itself (optional)
