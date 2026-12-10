@@ -1,0 +1,18 @@
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:              # Information about the object
+  name: myapp
+spec:
+  selector:            # This DaemonSet select POD with given label
+    matchLabels:
+     app: mango
+  template:            # Information for created POD
+    metadata:
+      labels:
+        app: mango
+    spec:              # Details of container created inside POD
+      containers:
+      - name: con1
+        image: nginx
+        ports:
+        - containerPort: 80

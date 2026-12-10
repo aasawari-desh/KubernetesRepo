@@ -1,0 +1,18 @@
+apiVersion: v1
+kind: ReplicationController
+metadata:
+  name: myrc
+spec:
+  replicas: 3            # It will create 3 pod
+  selector:
+    app: myapp           # This RC will select/map pod with given label
+  template:
+    metadata:
+      labels:
+        app: myapp      # Label will applied on POD
+    spec:
+      containers:
+      - name: con1
+        image: nginx
+        ports:
+        - containerPort: 80
