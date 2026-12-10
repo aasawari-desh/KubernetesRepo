@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: PersistentVolumeClaim     # Object kind is PVC
+metadata:
+  name: mypvc                   # PVC name
+spec:
+  storageClassName: "local-path"  
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 1Gi

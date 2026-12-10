@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: myhostpath
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: mydep
+  template:
+    metadata:
+      labels:
+        app: mydep
+    spec:
+      containers:
+      - name: con1
+        image: nginx:latest
+        ports:
+        - containerPort: 80
+        volumeMounts:      # myvol volume mounted inside conatiner
+        - name: myvol
+          mountPath: /data
+      volumes:            # Defination of HostPath volume. Volume name is myvol
+      - name: myvol
+        hostPath:
+          path: /mypath
